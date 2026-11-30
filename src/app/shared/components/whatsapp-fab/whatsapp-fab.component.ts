@@ -27,7 +27,7 @@ import { SplashStateService } from '../../../core/services/splash-state.service'
     <div class="wa-chat-widget" *ngIf="isWaChatOpen()">
       <div class="wa-chat-header">
         <div class="wa-chat-avatar">
-          <img src="/assets/images/farm-logo.svg" alt="Sanjivani Farm Logo">
+          <img src="/assets/images/farm-logo.webp" alt="Sanjivani Farm Logo">
         </div>
         <div class="wa-chat-info">
           <h4>Sanjivani Farm</h4>

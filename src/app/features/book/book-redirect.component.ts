@@ -8,7 +8,7 @@ import { SeoService } from '../../core/services/seo.service';
   template: `
     <div class="book-redirect">
       <div class="book-redirect__card">
-        <img src="/assets/images/farm-logo.svg" alt="Sanjivani Farms Logo" width="84" height="84" class="book-redirect__logo">
+        <img src="/assets/images/farm-logo.webp" alt="Sanjivani Farms Logo" width="84" height="84" class="book-redirect__logo">
         <h1 class="book-redirect__title">Sanjivani Farm &amp; Resort</h1>
         <p class="book-redirect__status">Connecting to our official Doorloom reservation portal...</p>
         <div class="book-redirect__spinner" aria-hidden="true"></div>

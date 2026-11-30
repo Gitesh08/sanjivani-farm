@@ -1,11 +1,11 @@
 <section class="hero" aria-label="Hero">
 
-  <!-- BACKGROUND IMAGE (portrait 3:4 source; on portrait screens it renders ~75vh wide) -->
+  <!-- BACKGROUND IMAGE (16:9 landscape wallpaper source) -->
   <div class="hero__video-wrapper" aria-hidden="true">
     <img
-      [src]="heroImage(1280)"
+      [src]="heroImage(3840)"
       [srcset]="heroSrcset"
-      sizes="(max-aspect-ratio: 3/4) 75vh, 100vw"
+      sizes="(max-width: 768px) 180vh, (max-aspect-ratio: 16/9) 180vh, 100vw"
       alt="" class="hero__poster" fetchpriority="high" loading="eager" decoding="async">
   </div>
 

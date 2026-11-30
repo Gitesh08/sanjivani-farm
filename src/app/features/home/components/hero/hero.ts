@@ -8,9 +8,10 @@ import { TourService } from '../../../../core/services/tour.service';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Source is 1920x2560 (3:4 portrait); Cloudinary resizes and serves AVIF/WebP per browser.
-const HERO_IMAGE_PATH = 'v1786100269/IMG20250817093413_jslqmb.webp';
-const HERO_IMAGE_WIDTHS = [640, 960, 1280, 1600, 1920];
+// Source is 4432x2493 (16:9 landscape); Cloudinary serves pristine AVIF/WebP per browser.
+const HERO_IMAGE_PATH = 'v1796064677/bridge_wallpaper_16x9_a136xl.webp';
+// Dense steps so the browser can pick a width close to what it needs instead of jumping to 3840/4432.
+const HERO_IMAGE_WIDTHS = [1080, 1440, 1920, 2304, 2560, 2880, 3240, 3840, 4432];
 
 @Component({
   selector: 'app-hero',
@@ -28,7 +29,7 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   private splashSub?: Subscription;
 
   heroImage(width: number): string {
-    return `https://res.cloudinary.com/lrjfhrda/image/upload/f_auto,q_auto:good,w_${width}/${HERO_IMAGE_PATH}`;
+    return `https://res.cloudinary.com/lrjfhrda/image/upload/f_auto,q_auto:best,w_${width}/${HERO_IMAGE_PATH}`;
   }
 
   readonly heroSrcset = HERO_IMAGE_WIDTHS.map(w => `${this.heroImage(w)} ${w}w`).join(', ');
@@ -54,27 +55,30 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
 
   private initHeroPoster(): void {
     const isDesktop = typeof window !== 'undefined' && window.innerWidth > 768;
-    const heroRotation = 1.2;
-    const heroXPercent = isDesktop ? -1.0 : -1.5;
-    const heroTransformOrigin = isDesktop ? '50% 65%' : '50% 70%';
+    const heroRotation = 0;
+    const heroScale = isDesktop ? 1 : 1.14;
+    const heroXPercent = isDesktop ? 0 : -4.5;
+    const heroTransformOrigin = isDesktop ? 'center center' : '50% 65%';
 
-    // Initialize the hero poster immediately on mount so it locks in frame 0 with zero delayed jump
+    // Initialize the hero poster (desktop: 1.0 / mobile: 1.14 + balanced left-shift)
     gsap.set('.hero__poster', {
-      scale: 1.15,
+      scale: heroScale,
       rotation: heroRotation,
       xPercent: heroXPercent,
       x: 0,
       y: 0,
       transformOrigin: heroTransformOrigin,
-      force3D: true
+      force3D: 'auto'
     });
   }
 
   private animateEntrance(): void {
     const isDesktop = typeof window !== 'undefined' && window.innerWidth > 768;
-    const heroRotation = 1.2;
-    const heroXPercent = isDesktop ? -1.0 : -1.5;
-    const heroTransformOrigin = isDesktop ? '50% 65%' : '50% 70%';
+    const heroRotation = 0;
+    const heroScale = isDesktop ? 1 : 1.14;
+    const heroXPercent = isDesktop ? 0 : -4.5;
+    const heroScrollScale = isDesktop ? 1.05 : 1.18;
+    const heroTransformOrigin = isDesktop ? 'center center' : '50% 65%';
 
     // Initial states for elements that wait or depend on scroll
     gsap.set(['.hero__title-sub', '.hero__title-suffix'], { opacity: 0, y: 30, scale: 0.98 });
@@ -133,9 +137,9 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
           }
         });
 
-        // Zoom out video continuously over the whole scroll
+        // Gentle immersive camera depth on scroll
         scrollTl.to('.hero__poster', {
-          scale: 1.04,
+          scale: heroScrollScale,
           rotation: heroRotation,
           xPercent: heroXPercent,
           x: 0,
