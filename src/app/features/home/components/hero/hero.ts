@@ -39,6 +39,7 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     if (isPlatformBrowser(this.platformId)) {
+      this.initHeroPoster();
       this.splashSub = this.splashState.splashComplete$.subscribe(isComplete => {
         if (isComplete) {
           this.animateEntrance();
@@ -51,6 +52,24 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
     this.splashSub?.unsubscribe();
   }
 
+  private initHeroPoster(): void {
+    const isDesktop = typeof window !== 'undefined' && window.innerWidth > 768;
+    const heroRotation = 1.2;
+    const heroXPercent = isDesktop ? -1.0 : -1.5;
+    const heroTransformOrigin = isDesktop ? '50% 65%' : '50% 70%';
+
+    // Initialize the hero poster immediately on mount so it locks in frame 0 with zero delayed jump
+    gsap.set('.hero__poster', {
+      scale: 1.15,
+      rotation: heroRotation,
+      xPercent: heroXPercent,
+      x: 0,
+      y: 0,
+      transformOrigin: heroTransformOrigin,
+      force3D: true
+    });
+  }
+
   private animateEntrance(): void {
     const isDesktop = typeof window !== 'undefined' && window.innerWidth > 768;
     const heroRotation = 1.2;
@@ -61,12 +80,7 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
     gsap.set(['.hero__title-sub', '.hero__title-suffix'], { opacity: 0, y: 30, scale: 0.98 });
     gsap.set('.hero__actions', { opacity: 0, y: 30, scale: 0.98 });
     gsap.set('.hero__scroll-hint', { opacity: 0 });
-    gsap.set('.hero__poster', {
-      scale: 1.15,
-      rotation: heroRotation,
-      xPercent: heroXPercent,
-      transformOrigin: heroTransformOrigin
-    });
+    // Note: .hero__poster is already established at initHeroPoster() with zero post-splash shift
     if (isDesktop) {
       gsap.set(['.btn-floating-tour', '.btn-floating-whatsapp'], { autoAlpha: 0, scale: 0.8 });
     }
@@ -124,6 +138,8 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
           scale: 1.04,
           rotation: heroRotation,
           xPercent: heroXPercent,
+          x: 0,
+          y: 0,
           transformOrigin: heroTransformOrigin,
           ease: 'none',
           duration: 1

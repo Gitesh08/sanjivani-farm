@@ -806,7 +806,8 @@
     width: auto;
     max-width: none;
     max-height: none;
-    filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.55));
+    filter: none;
+    -webkit-filter: none;
     transform: translate(-50%, calc(-50% + 10px)) scale(1);
   }
 
@@ -820,7 +821,8 @@
     max-width: none;
     max-height: none;
     transform: translate(-50%, -50%) scale(0.92);
-    filter: drop-shadow(0 1px 3px rgba(10, 41, 64, 0.08));
+    filter: none;
+    -webkit-filter: none;
   }
 
   /* Mobile Scrolled: White logo hides, color logo shows inside medallion */

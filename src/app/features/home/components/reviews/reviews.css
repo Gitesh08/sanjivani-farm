@@ -502,8 +502,20 @@
 .reviews__cta-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   white-space: nowrap;
+  font-weight: 600;
+  transition: transform var(--duration-slow) var(--ease-resort),
+              box-shadow var(--duration-slow) var(--ease-resort),
+              background var(--duration-slow) var(--ease-resort);
+}
+
+.reviews__cta-btn svg {
+  transition: transform var(--duration-med) var(--ease-resort);
+}
+
+.reviews__cta-btn:hover svg {
+  transform: translate(2px, -2px);
 }
 
 /* ── Mobile Viewport Optimizations ── */
