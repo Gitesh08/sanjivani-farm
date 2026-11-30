@@ -17,33 +17,21 @@
   inset: 0;
   z-index: var(--z-below);
   background-color: var(--color-dark-bg);
+  overflow: hidden;
 }
 
-.hero__poster, .hero__video {
+.hero__poster {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
   object-fit: cover;
   object-position: center;
   display: block;
-  transform: scale(1.15) translateZ(0); /* Initial GSAP state to prevent flash + GPU */
-  will-change: transform, opacity;
+  transform: translate(-1.0%, 0) rotate(1.2deg) scale(1.15) translateZ(0);
+  transform-origin: 50% 65%;
+  will-change: transform;
   backface-visibility: hidden;
-  transition: opacity 1.2s var(--ease-resort, ease-in-out), visibility 1.2s var(--ease-resort, ease-in-out);
-}
-
-.hero__video {
-  opacity: 0;
-}
-
-.hero__video--ready {
-  opacity: 1;
-}
-
-.hero__poster--hidden {
-  opacity: 0;
-  pointer-events: none;
 }
 
 /* ── Vignettes ── */
@@ -277,6 +265,11 @@
   .hero__title-brand {
     font-size: clamp(3.2rem, 13.5vw, 4.6rem);
     font-weight: 400;
+  }
+
+  .hero__poster {
+    transform: translate(-1.5%, 0) rotate(1.2deg) scale(1.15) translateZ(0);
+    transform-origin: 50% 70%;
   }
 
   .hero__title-suffix {

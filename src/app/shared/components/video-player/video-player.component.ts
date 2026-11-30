@@ -297,18 +297,31 @@ export class VideoPlayerComponent implements AfterViewInit, OnDestroy, OnChanges
 
           this.hls.on(Hls.Events.MANIFEST_PARSED, (event: any, data: any) => {
             if (this.preferHighQuality && this.hls && data.levels && data.levels.length > 0) {
-              let bestLevelIndex = 0;
+              // On phones/tablets, never force renditions above 720p: 1080p/1440p streams
+              // (up to ~9 Mbps) stall on mobile networks and overload mobile decoders.
+              const constrained = window.matchMedia('(max-width: 1024px), (pointer: coarse)').matches;
+              const maxHeight = constrained ? 720 : Infinity;
+              let bestLevelIndex = -1;
               let maxQuality = -1;
               data.levels.forEach((lvl: any, index: number) => {
+                if ((lvl.height || 0) > maxHeight) return;
                 const quality = (lvl.height || 0) * 10000000 + (lvl.bitrate || 0);
                 if (quality > maxQuality) {
                   maxQuality = quality;
                   bestLevelIndex = index;
                 }
               });
-              this.hls.startLevel = bestLevelIndex;
-              this.hls.currentLevel = bestLevelIndex;
-              this.hls.loadLevel = bestLevelIndex;
+              if (bestLevelIndex === -1) bestLevelIndex = 0; // only higher renditions exist: take the lowest
+
+              if (constrained) {
+                // Start at the cap but keep adaptive bitrate on, so slow networks can step down.
+                this.hls.autoLevelCapping = bestLevelIndex;
+                this.hls.startLevel = bestLevelIndex;
+              } else {
+                this.hls.startLevel = bestLevelIndex;
+                this.hls.currentLevel = bestLevelIndex;
+                this.hls.loadLevel = bestLevelIndex;
+              }
             }
             if (this.autoplay) {
               const p = video.play();

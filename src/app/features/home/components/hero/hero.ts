@@ -1,45 +1,37 @@
-import { Component, OnInit, AfterViewInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, inject, signal, NgZone } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, PLATFORM_ID, inject, NgZone } from '@angular/core';
 import { isPlatformBrowser, CommonModule } from '@angular/common';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Subscription } from 'rxjs';
-import { VideoPlayerComponent } from '../../../../shared/components/video-player/video-player.component';
 import { SplashStateService } from '../../../../core/services/splash-state.service';
-import { MediaService } from '../../../../core/services/media.service';
 import { TourService } from '../../../../core/services/tour.service';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Source is 1920x2560 (3:4 portrait); Cloudinary resizes and serves AVIF/WebP per browser.
+const HERO_IMAGE_PATH = 'v1786100269/IMG20250817093413_jslqmb.webp';
+const HERO_IMAGE_WIDTHS = [640, 960, 1280, 1600, 1920];
+
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [CommonModule, VideoPlayerComponent],
+  imports: [CommonModule],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
   host: { ngSkipHydration: 'true' },
 })
 export class HeroComponent implements AfterViewInit, OnDestroy {
   private platformId = inject(PLATFORM_ID);
-  private el = inject(ElementRef);
   private ngZone = inject(NgZone);
   private splashState = inject(SplashStateService);
-  public media = inject(MediaService);
   private tourService = inject(TourService);
   private splashSub?: Subscription;
 
-  @ViewChild('heroVideo') videoRef!: VideoPlayerComponent;
-
-  readonly videoReady = signal(false);
-
-  // Appending #t=0.001 is a legendary fix for Chrome's cached MP4 freeze bug, 
-  // forcing the media pipeline to initialize the demuxer correctly.
-  readonly heroHls = signal<string>(this.media.masterPlaylist('hero-section'));
-  readonly heroMp4 = signal<string>(this.media.fallbackMp4('hero-section') + '#t=0.001');
-  readonly heroPoster = signal<string>(this.media.poster('hero-section'));
-
-  onVideoReady(): void {
-    this.videoReady.set(true);
+  heroImage(width: number): string {
+    return `https://res.cloudinary.com/lrjfhrda/image/upload/f_auto,q_auto:good,w_${width}/${HERO_IMAGE_PATH}`;
   }
+
+  readonly heroSrcset = HERO_IMAGE_WIDTHS.map(w => `${this.heroImage(w)} ${w}w`).join(', ');
 
   openTour(): void {
     this.tourService.openTour();
@@ -49,14 +41,6 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
     if (isPlatformBrowser(this.platformId)) {
       this.splashSub = this.splashState.splashComplete$.subscribe(isComplete => {
         if (isComplete) {
-          setTimeout(() => {
-            if (this.videoRef) {
-              this.videoRef.setMuted(true);
-              const p = this.videoRef.play();
-              if (p) p.catch(() => {});
-            }
-          }, 50);
-          
           this.animateEntrance();
         }
       });
@@ -68,13 +52,21 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   }
 
   private animateEntrance(): void {
-    const isDesktop = typeof window !== 'undefined' && window.innerWidth >= 1024;
+    const isDesktop = typeof window !== 'undefined' && window.innerWidth > 768;
+    const heroRotation = 1.2;
+    const heroXPercent = isDesktop ? -1.0 : -1.5;
+    const heroTransformOrigin = isDesktop ? '50% 65%' : '50% 70%';
 
     // Initial states for elements that wait or depend on scroll
     gsap.set(['.hero__title-sub', '.hero__title-suffix'], { opacity: 0, y: 30, scale: 0.98 });
     gsap.set('.hero__actions', { opacity: 0, y: 30, scale: 0.98 });
     gsap.set('.hero__scroll-hint', { opacity: 0 });
-    gsap.set(['.hero__video', '.hero__poster'], { scale: 1.15 });
+    gsap.set('.hero__poster', {
+      scale: 1.15,
+      rotation: heroRotation,
+      xPercent: heroXPercent,
+      transformOrigin: heroTransformOrigin
+    });
     if (isDesktop) {
       gsap.set(['.btn-floating-tour', '.btn-floating-whatsapp'], { autoAlpha: 0, scale: 0.8 });
     }
@@ -128,8 +120,11 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
         });
 
         // Zoom out video continuously over the whole scroll
-        scrollTl.to(['.hero__video', '.hero__poster'], {
-          scale: 1.0,
+        scrollTl.to('.hero__poster', {
+          scale: 1.04,
+          rotation: heroRotation,
+          xPercent: heroXPercent,
+          transformOrigin: heroTransformOrigin,
           ease: 'none',
           duration: 1
         }, 0)
