@@ -49,30 +49,6 @@
   },
   {
     "author": {
-      "name": "Charmi Parekh",
-      "profile_url": "https://lh3.googleusercontent.com/a/ACg8ocKpq4LUv-ZkvpmOaQxg9fbVrkVsOTClvd3zCOPn3MX_9hphNA=s120-c",
-      "badge": "12 reviews · 2 photos"
-    },
-    "review": {
-      "text": "Loved this place so much. Perfect for family and friends outings. Property is so huge. I learned so much about farming and they have so many activities. I didn’t got bore for a second. Staff is very helpful and food is top notch. Will visit again for sure.",
-      "rating": 5,
-      "tag": "Family Farm Stay",
-      "highlight": "",
-      "subRatings": {
-        "rooms": 5,
-        "service": 5,
-        "location": 5
-      },
-      "hotelHighlights": [],
-      "tripType": "",
-      "travelGroup": ""
-    },
-    "time": {
-      "published": "recently"
-    }
-  },
-  {
-    "author": {
       "name": "Suyog Zure",
       "profile_url": "https://lh3.googleusercontent.com/a/ACg8ocLRDo7eUdvtUgSovJVEmK4qJhW6g89_KVcD2Edi6zSpCvUxbg=s120-c",
       "badge": "3 reviews"
@@ -118,6 +94,30 @@
       ],
       "tripType": "Vacation",
       "travelGroup": "Family"
+    },
+    "time": {
+      "published": "recently"
+    }
+  },
+  {
+    "author": {
+      "name": "Charmi Parekh",
+      "profile_url": "https://lh3.googleusercontent.com/a/ACg8ocKpq4LUv-ZkvpmOaQxg9fbVrkVsOTClvd3zCOPn3MX_9hphNA=s120-c",
+      "badge": "12 reviews · 2 photos"
+    },
+    "review": {
+      "text": "Loved this place so much. Perfect for family and friends outings. Property is so huge. I learned so much about farming and they have so many activities. I didn’t got bore for a second. Staff is very helpful and food is top notch. Will visit again for sure.",
+      "rating": 5,
+      "tag": "Family Farm Stay",
+      "highlight": "",
+      "subRatings": {
+        "rooms": 5,
+        "service": 5,
+        "location": 5
+      },
+      "hotelHighlights": [],
+      "tripType": "",
+      "travelGroup": ""
     },
     "time": {
       "published": "recently"
